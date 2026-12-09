@@ -25,15 +25,11 @@ module.exports.create = async function (req, res, next) {
 };
 
 // Retrieves all available products for public visitors.
+
 module.exports.getAll = async function (req, res, next) {
     try {
         let list = await ProductsModel.find({
-            status: "Available",
-            availableFrom: { $lte: new Date() },
-            $or: [
-                { expiryDate: null },
-                { expiryDate: { $gte: new Date() } }
-            ]
+            status: "Available"
         });
 
         res.json({
@@ -47,6 +43,7 @@ module.exports.getAll = async function (req, res, next) {
         next(error);
     }
 };
+
 
 // Retrieves one product by ID.
 module.exports.getByID = async function (req, res, next) {

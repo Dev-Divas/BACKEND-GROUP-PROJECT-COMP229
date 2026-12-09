@@ -10,13 +10,12 @@ const {
 
 const { protect } = require('../middleware/authMiddleware');
 
-// Place an order
+// Protected routes
 router.post('/', protect, create);
 
-// Get all orders for the logged-in user
-router.get('/', protect, getMyOrders);
+// IMPORTANT: Keep /mine BEFORE /:id
+router.get('/mine', protect, getMyOrders);
 
-// Get one order by ID
 router.get('/:id', protect, getByID);
 
 module.exports = router;
