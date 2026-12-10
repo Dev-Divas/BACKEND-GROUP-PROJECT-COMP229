@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+
 const app = express();
 
 const authRoutes = require('../routes/authRoutes');
@@ -18,6 +19,10 @@ app.use(express.urlencoded({ extended: true }));
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productsRoutes);
 app.use('/api/orders', ordersRoutes);
+
+app.get('/', (req, res) => {
+    res.send('Luxury Marketplace API Running');
+});
 
 app.get('/', (req, res) => {
     res.send('Luxury Marketplace API Running');
