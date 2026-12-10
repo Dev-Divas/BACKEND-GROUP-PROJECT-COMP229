@@ -1,3 +1,4 @@
+
 const mongoose = require('mongoose');
 
 const ProductSchema = new mongoose.Schema(
@@ -14,7 +15,13 @@ const ProductSchema = new mongoose.Schema(
         },
         category: {
             type: String,
-            required: true
+            required: true,
+            enum: ['Bags', 'Clothing', 'Shoes', 'Accessories']
+        },
+        size: {
+            type: String,
+            required: true,
+            trim: true
         },
         subcategory: {
             type: String,
@@ -40,6 +47,14 @@ const ProductSchema = new mongoose.Schema(
         image: {
             type: String,
             required: true
+        },
+        availableFrom: {
+            type: Date,
+            required: true
+        },
+        expiryDate: {
+            type: Date,
+            default: null
         },
         seller: {
             type: mongoose.Schema.Types.ObjectId,
