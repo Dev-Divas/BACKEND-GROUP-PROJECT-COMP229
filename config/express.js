@@ -9,7 +9,10 @@ const ordersRoutes = require('../routes/orders');
 
 // Enable requests from the React frontend
 app.use(cors({
-    origin: 'http://localhost:5173'
+    origin: [
+        'http://localhost:5173',
+        'https://frontend-group-project-comp229-33dp.onrender.com'
+    ]
 }));
 
 app.use(express.json());
