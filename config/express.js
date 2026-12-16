@@ -8,20 +8,24 @@ const authRoutes = require('../routes/authRoutes');
 const productsRoutes = require('../routes/products');
 const ordersRoutes = require('../routes/orders');
 
-// Allow local development and deployed frontend.
 const allowedOrigins = [
     'http://localhost:5173',
-    process.env.FRONTEND_URL
-].filter(Boolean);
+    'https://frontend-group-project-comp229-0.onrender.com'
+];
 
 app.use(cors({
-    origin: allowedOrigins
+    origin: function (origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error('Not allowed by CORS'));
+        }
+    }
 }));
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// API routes
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productsRoutes);
 app.use('/api/orders', ordersRoutes);
