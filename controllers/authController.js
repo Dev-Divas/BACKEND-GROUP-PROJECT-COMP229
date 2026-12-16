@@ -40,10 +40,11 @@ const registerUser = async (req, res) => {
             await bcrypt.hash(password, 10);
 
         const user = await User.create({
-            username,
-            email,
-            password: hashedPassword
-        });
+    username,
+    email,
+    password: hashedPassword,
+    role: req.body.role === 'seller' ? 'seller' : 'buyer'
+});
 
         res.status(201).json({
             message: "User registered successfully"
